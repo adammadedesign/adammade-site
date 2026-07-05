@@ -276,18 +276,21 @@ git commit -m "Add markdown-backed content loader for case studies"
 
 **Note (amended after Task 1 review):** this project is on Tailwind v4, which has no `tailwind.config.ts` — theme tokens are declared directly in `app/globals.css` via an `@theme` block, and Tailwind auto-detects content paths (no `content` array needed).
 
-- [ ] **Step 1: Copy brand fonts into the project**
+**Note (amended after user font decision):** the display font is the user's own licensed **Italian Plate No2 Extracondensed** (Regular weight only), a local webfont already copied to `/Users/immerse/Documents/Claude/Projects/adammade/Assets/Fonts/Italian Plate No2 Extracondensed/webfont/ItalianPlateNo2Extracondensed-Regular.woff2` (and a `.woff` fallback alongside it). The body font is **Inter** from Google Fonts (a safe placeholder — the user may swap it later). Load both via `next/font`, not raw `<link>`/`@font-face` tags.
+
+- [ ] **Step 1: Copy the display font into the project and install it via next/font/local**
 
 ```bash
-mkdir -p public/fonts
-cp -v "/Users/immerse/Documents/Claude/Projects/adammade/Assets/Fonts/"*.* public/fonts/ 2>/dev/null || true
+mkdir -p public/fonts/italian-plate
+cp -v "/Users/immerse/Documents/Claude/Projects/adammade/Assets/Fonts/Italian Plate No2 Extracondensed/webfont/ItalianPlateNo2Extracondensed-Regular.woff2" public/fonts/italian-plate/
+cp -v "/Users/immerse/Documents/Claude/Projects/adammade/Assets/Fonts/Italian Plate No2 Extracondensed/webfont/ItalianPlateNo2Extracondensed-Regular.woff" public/fonts/italian-plate/
 ```
 
-Manual check: run `ls public/fonts` and confirm at least one font file copied. If the source folder uses a different structure (subfolders per family), copy the actual font files (`.woff2`/`.otf`/`.ttf`) found inside, adjusting the `cp` source path accordingly.
+Manual check: `ls public/fonts/italian-plate` shows both files.
 
 - [ ] **Step 2: Register design tokens in `app/globals.css`'s `@theme` block**
 
-Keep the existing `@import "tailwindcss";` line at the top of the file, and the existing `:root`/`@theme inline` blocks that `create-next-app` generated for light/dark background and Geist fonts — just add the brand tokens alongside them:
+Keep the existing `@import "tailwindcss";` line at the top of the file, and the existing `:root`/`@theme inline` blocks that `create-next-app` generated for light/dark background — just add the brand tokens alongside them:
 
 ```css
 /* app/globals.css — add inside (or alongside) the existing @theme inline block */
@@ -300,20 +303,45 @@ Keep the existing `@import "tailwindcss";` line at the top of the file, and the 
 }
 ```
 
-This makes `bg-brand-bg`, `text-brand-fg`, `text-brand-accent`, `font-display`, and `font-body` available as Tailwind utility classes everywhere, the same as if they'd come from a `tailwind.config.ts` theme extension.
+This makes `bg-brand-bg`, `text-brand-fg`, `text-brand-accent`, `font-display`, and `font-body` available as Tailwind utility classes everywhere, the same as if they'd come from a `tailwind.config.ts` theme extension. `--font-display-src` and `--font-body-src` are supplied at runtime by `next/font`'s `variable` option, set up in Step 3.
 
 (Exact hex values above are placeholders pulled from a generic dark portfolio palette — swap in the real brand colors from `Branding/` once available; note this in the PR description, it does not block functionality.)
 
-- [ ] **Step 3: Update root layout**
+- [ ] **Step 3: Update root layout — load both fonts via next/font and wire up providers**
 
 ```tsx
 // app/layout.tsx
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
+
+const display = localFont({
+  src: [
+    {
+      path: "../public/fonts/italian-plate/ItalianPlateNo2Extracondensed-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/italian-plate/ItalianPlateNo2Extracondensed-Regular.woff",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-display-src",
+  display: "swap",
+});
+
+const body = Inter({
+  subsets: ["latin"],
+  variable: "--font-body-src",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "adammade — Strong Design. Built to Last.",
@@ -327,7 +355,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="bg-brand-bg text-brand-fg font-body antialiased">
         <LenisProvider>
           <Nav />
