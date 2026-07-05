@@ -4,12 +4,13 @@
 
 **Goal:** Rebuild adammade.com as a Next.js site with high-end animations, matching the current live site's IA and content, ready to deploy to Vercel and cut over from Webflow.
 
-**Architecture:** Next.js 15 App Router site with file-based markdown content (no CMS), Tailwind for styling, Framer Motion + GSAP/ScrollTrigger + Lenis for animation, a Resend-backed contact API route, deployed via GitHub → Vercel with DNS cutover from GoDaddy.
+**Architecture:** Next.js 16 App Router site with file-based markdown content (no CMS), Tailwind v4 for styling, Framer Motion + GSAP/ScrollTrigger + Lenis for animation, a Resend-backed contact API route, deployed via GitHub → Vercel with DNS cutover from GoDaddy.
 
-**Tech Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS, Framer Motion, GSAP + ScrollTrigger, Lenis, gray-matter, react-markdown, Vitest + React Testing Library, Resend, Vercel, GitHub.
+**Tech Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, GSAP + ScrollTrigger, Lenis, gray-matter, react-markdown, Vitest + React Testing Library, Resend, Vercel, GitHub.
 
 ## Global Constraints
 
+- **Amended after Task 1 review:** the project scaffolded on **Next.js 16.2.10** (not the originally planned Next.js 15) — accepted by the user. This brought **Tailwind v4** (theme customization lives in `app/globals.css` via an `@theme` block; there is no `tailwind.config.ts`) and **ESLint 9 flat config** (`eslint.config.mjs`; there is no `.eslintrc.json`). Every later task that mentions `tailwind.config.ts` or `.eslintrc.json` should be read as referring to `app/globals.css`'s `@theme` block / `eslint.config.mjs` instead — see Task 4's amended Step 2.
 - Project root: `adammade/site/` (sibling to the `adammade/` asset folders — do not move those folders).
 - Keep existing URL structure exactly: `/`, `/work`, `/work/<slug>`, `/about`, `/services`, `/faq`, `/testimonials`, `/shop`, `/contact`. Slugs: `self-walk-imaging`, `copper-caverns`, `alt-route-meals`, `studioscopic`, `homeless-services-division`, `skuid`, `nativemade`, `brown-academy`, `intended-link`, `pie-hole-marketing`.
 - No headless CMS. Content lives in `content/**/*.md` files with gray-matter frontmatter, rendered with `react-markdown`. (Refinement of the spec's "MDX" mention — plain markdown + gray-matter is simpler and equally sufficient since no JSX-in-content is needed.)
@@ -21,13 +22,13 @@
 
 ---
 
-### Task 1: Scaffold the Next.js project
+### Task 1: Scaffold the Next.js project — COMPLETE (commit `b92c501`)
 
-**Files:**
-- Create: `site/package.json`, `site/tsconfig.json`, `site/next.config.ts`, `site/tailwind.config.ts`, `site/postcss.config.mjs`, `site/app/layout.tsx`, `site/app/globals.css`, `site/app/page.tsx`, `site/.gitignore`, `site/.eslintrc.json`
+**Files (as actually produced — Next.js 16/Tailwind v4/ESLint 9 toolchain, see amended Global Constraints):**
+- Create: `site/package.json`, `site/tsconfig.json`, `site/next.config.ts`, `site/postcss.config.mjs`, `site/eslint.config.mjs`, `site/app/layout.tsx`, `site/app/globals.css`, `site/app/page.tsx`, `site/.gitignore`
 
 **Interfaces:**
-- Produces: a runnable Next.js 15 (App Router, TypeScript, Tailwind) app at `site/`.
+- Produces: a runnable Next.js 16 (App Router, TypeScript, Tailwind v4) app at `site/`.
 
 - [ ] **Step 1: Run create-next-app**
 
@@ -268,10 +269,12 @@ git commit -m "Add markdown-backed content loader for case studies"
 ### Task 4: Global layout, fonts, and design tokens
 
 **Files:**
-- Modify: `app/layout.tsx`, `app/globals.css`, `tailwind.config.ts`
+- Modify: `app/layout.tsx`, `app/globals.css`
 
 **Interfaces:**
 - Produces: root `<html>`/`<body>` shell all pages render inside; Tailwind theme tokens (`brand` color, `display` font) usable by every later component.
+
+**Note (amended after Task 1 review):** this project is on Tailwind v4, which has no `tailwind.config.ts` — theme tokens are declared directly in `app/globals.css` via an `@theme` block, and Tailwind auto-detects content paths (no `content` array needed).
 
 - [ ] **Step 1: Copy brand fonts into the project**
 
@@ -282,34 +285,22 @@ cp -v "/Users/immerse/Documents/Claude/Projects/adammade/Assets/Fonts/"*.* publi
 
 Manual check: run `ls public/fonts` and confirm at least one font file copied. If the source folder uses a different structure (subfolders per family), copy the actual font files (`.woff2`/`.otf`/`.ttf`) found inside, adjusting the `cp` source path accordingly.
 
-- [ ] **Step 2: Register fonts and design tokens in Tailwind config**
+- [ ] **Step 2: Register design tokens in `app/globals.css`'s `@theme` block**
 
-```typescript
-// tailwind.config.ts
-import type { Config } from "tailwindcss";
+Keep the existing `@import "tailwindcss";` line at the top of the file, and the existing `:root`/`@theme inline` blocks that `create-next-app` generated for light/dark background and Geist fonts — just add the brand tokens alongside them:
 
-const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
-  theme: {
-    extend: {
-      colors: {
-        brand: {
-          bg: "#0b0b0c",
-          fg: "#f5f5f0",
-          accent: "#c8402c",
-        },
-      },
-      fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
-      },
-    },
-  },
-  plugins: [],
-};
-
-export default config;
+```css
+/* app/globals.css — add inside (or alongside) the existing @theme inline block */
+@theme inline {
+  --color-brand-bg: #0b0b0c;
+  --color-brand-fg: #f5f5f0;
+  --color-brand-accent: #c8402c;
+  --font-display: var(--font-display-src), sans-serif;
+  --font-body: var(--font-body-src), sans-serif;
+}
 ```
+
+This makes `bg-brand-bg`, `text-brand-fg`, `text-brand-accent`, `font-display`, and `font-body` available as Tailwind utility classes everywhere, the same as if they'd come from a `tailwind.config.ts` theme extension.
 
 (Exact hex values above are placeholders pulled from a generic dark portfolio palette — swap in the real brand colors from `Branding/` once available; note this in the PR description, it does not block functionality.)
 
@@ -354,7 +345,7 @@ This references `Nav`, `Footer`, `LenisProvider`, `PageTransition` which don't e
 - [ ] **Step 4: Commit**
 
 ```bash
-git add app/layout.tsx app/globals.css tailwind.config.ts public/fonts
+git add app/layout.tsx app/globals.css public/fonts
 git commit -m "Add root layout, design tokens, and brand fonts"
 ```
 
