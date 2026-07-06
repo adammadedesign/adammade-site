@@ -42,4 +42,15 @@ describe("POST /api/contact", () => {
     const res = await POST(makeRequest({ name: "", email: "", message: "", company: "" }));
     expect(res.status).toBe(400);
   });
+
+  it("returns 400 when the request body is not valid JSON", async () => {
+    const req = new Request("http://localhost/api/contact", {
+      method: "POST",
+      body: "not valid json{",
+      headers: { "content-type": "application/json" },
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    expect(sendContactEmailMock).not.toHaveBeenCalled();
+  });
 });

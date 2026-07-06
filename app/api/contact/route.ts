@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import { sendContactEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
   const { name, email, message, company } = body as {
     name?: string;
     email?: string;
