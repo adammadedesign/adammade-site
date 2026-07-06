@@ -22,7 +22,7 @@ export default function Nav() {
         adammade
       </Link>
 
-      <nav className="hidden md:flex gap-8" aria-hidden="true">
+      <nav className="hidden md:flex gap-8">
         {LINKS.map((link) => (
           <Link key={link.href} href={link.href} className="text-sm uppercase tracking-wide">
             {link.label}
@@ -41,6 +41,7 @@ export default function Nav() {
       <div
         data-testid="mobile-menu"
         data-open={open}
+        aria-hidden={!open}
         className={`md:hidden fixed inset-0 top-[64px] bg-brand-bg flex flex-col gap-6 p-8 transition-transform ${
           open ? "translate-x-0" : "translate-x-full"
         }`}

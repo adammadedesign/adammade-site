@@ -1,14 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest";
 import Nav from "./Nav";
 
 describe("Nav", () => {
-  it("renders all primary navigation links", () => {
+  it("renders all primary navigation links in the desktop nav", () => {
     render(<Nav />);
+    const nav = screen.getByRole("navigation");
     const labels = ["Work", "About", "Services", "FAQ", "Testimonials", "Shop", "Say Hello"];
     for (const label of labels) {
-      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
+      expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     }
   });
 
