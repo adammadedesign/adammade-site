@@ -1566,7 +1566,7 @@ export default function ShopPage() {
 }
 ```
 
-Verify the Cotton Bureau URL is Adam's actual shop link before launch — the live-site scrape confirmed a "personalized shop link" exists but didn't capture the exact URL; check `https://www.adammade.com/shop` directly and copy the real `href`.
+**Amended:** the Cotton Bureau URL above (`https://cottonbureau.com/people/adam-tetzlaff`) has been directly verified against the live site's actual `href` — no further verification needed for this task.
 
 - [ ] **Step 2: Manual check**
 
@@ -2114,7 +2114,7 @@ Run Lighthouse (Chrome DevTools → Lighthouse tab) against the deployed `www.ad
 
 - [ ] **Step 5: Testimonials and Shop content check**
 
-Confirm the real Cotton Bureau URL (Task 17) has been transcribed from the live site before calling this done — that was flagged as needing manual sourcing. (Testimonial quotes were transcribed and resolved during Task 16 itself.)
+(Both the Cotton Bureau URL (Task 17) and testimonial quotes (Task 16) were transcribed and resolved directly during their respective tasks — no outstanding content-sourcing gaps remain from that flagged list.)
 
 - [ ] **Step 6: Final sign-off**
 
@@ -2125,5 +2125,5 @@ Ask the user to confirm the site looks and behaves as expected, then the Webflow
 ## Self-Review Notes
 
 - **Spec coverage:** IA/URLs (Task 1-19), stack (Task 1-2), content model (Task 3, 11-17), animation (Task 7-8), contact form (Task 18), hosting/GitHub/Vercel (Task 20-21), domain cutover (Task 21), SEO/analytics (Task 19), QA (Task 22) — all spec sections have a corresponding task.
-- **Known content gaps flagged, not hidden:** exact brand hex colors (Task 4) and the real Cotton Bureau URL (Task 17) were not fully captured by the live-site scrape — each task calls this out explicitly with a concrete follow-up action rather than silently shipping guessed content. (Real testimonial quotes were transcribed and resolved directly during Task 16, no longer a gap.)
+- **Known content gaps flagged, not hidden:** exact brand hex colors (Task 4) were not fully captured by the live-site scrape and remain a placeholder pending real brand colors from `Branding/`. (Real testimonial quotes (Task 16) and the Cotton Bureau URL (Task 17) were both transcribed/verified directly against the live site and are no longer gaps.)
 - **Type consistency:** `CaseStudy`/`CaseStudyImage` types from Task 3 are used identically in Tasks 8, 9, 10, 11-12 with no renamed fields.
