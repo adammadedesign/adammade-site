@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -49,6 +50,7 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
           <Footer />
         </LenisProvider>
+        <Analytics />
       </body>
     </html>
   );
