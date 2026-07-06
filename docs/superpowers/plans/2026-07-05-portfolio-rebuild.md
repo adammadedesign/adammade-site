@@ -1429,17 +1429,37 @@ git commit -m "Add FAQ page"
 
 - [ ] **Step 1: Write the content file**
 
+**Amended:** the real testimonials have now been transcribed from the live site (`https://www.adammade.com/testimonials`) — use this exact content, not a placeholder:
+
 ```markdown
 ---
 title: "Testimonials"
 items:
-  - quote: "Adam took a vague idea and turned it into a brand we're proud of."
-    author: "Client name pending — replace with real quotes copied from the live site's testimonials page before launch."
-    company: ""
+  - quote: "Highly Recommend Adam! He did an amazing job with our designs and is gifted in explaining his train of thought and overall vision for the project. He nailed every timeline we set and we could not be happier with the results. Look no further than adammade."
+    author: "Matt Henley"
+    company: "Self Walk LLC"
+  - quote: "I had the chance to work with Adam to do a complete brand refresh and new website for my marketing company. From the beginning, Adam was really easy to work with and was able to translate my rough idea of what I wanted into an actual beautiful design and website. I am so, so happy with the final product. Adam has a really great eye for design, is quick to respond to emails, and has made our brand and website feel so fresh and modern. I would absolutely recommend his services!"
+    author: "Marco Rio"
+    company: "Pie Hole Marketing"
+  - quote: "Adam was amazing to work with. He was very patient and professional with me. I am a difficult person to work with too!"
+    author: "Suzanne Foster"
+    company: "Ramble On Design"
+  - quote: "Worked with Adammade on a new website. Adam's design chops are legit, and he was great to work with throughout the process. He's now my go-to design professional."
+    author: "Janelle Milodragovich"
+    company: "Library X"
+  - quote: "Adam is awesome! Very professional and talented. He has a unique system to guide each client through the creative process. He created the perfect design and branding for our new construction start up."
+    author: "Jason Dildine"
+    company: "Legacy Made"
+  - quote: "...I wanted a more elevated, timeless and professional look. Adam was very receptive to what I was going for. I trusted his process and we ended with a final design that I am super happy with! I would highly recommend him to anyone who is looking for the next level of their image. Keep up the great work Adam!"
+    author: "Hope Westall"
+    company: "Alt Route Meals"
+  - quote: "It was great working with Adam! He came to our place, sat down with us, helped us brainstorm a few ideas, then made the magic happen. Loved the design he came up with for us and we've been able to use it on a variety of mediums (shirts, stickers, etc.) Highly recommend this guy!"
+    author: "Jacob Carter"
+    company: "Mayfly Coffee"
 ---
 ```
 
-Note: the live-site scrape did not capture the exact testimonial quotes/attributions verbatim. Before launch, copy the real quotes from `https://www.adammade.com/testimonials` into this file (visit the page directly and transcribe them) — this is real content-sourcing work, not a placeholder to skip.
+Note: the Hope Westall quote genuinely starts with "..." on the live site (confirmed via two independent fetches of the live page) — this isn't a transcription error, keep it as-is.
 
 - [ ] **Step 2: Implement the testimonials page**
 
@@ -1491,7 +1511,7 @@ Expected: succeeds with `/testimonials` in the route list.
 
 ```bash
 git add content/testimonials.md app/testimonials/page.tsx
-git commit -m "Add Testimonials page (placeholder quote pending real transcription)"
+git commit -m "Add Testimonials page with real client quotes"
 ```
 
 ---
@@ -2094,7 +2114,7 @@ Run Lighthouse (Chrome DevTools → Lighthouse tab) against the deployed `www.ad
 
 - [ ] **Step 5: Testimonials and Shop content check**
 
-Confirm the real testimonial quotes (Task 16) and the real Cotton Bureau URL (Task 17) have been transcribed from the live site before calling this done — those were flagged as needing manual sourcing.
+Confirm the real Cotton Bureau URL (Task 17) has been transcribed from the live site before calling this done — that was flagged as needing manual sourcing. (Testimonial quotes were transcribed and resolved during Task 16 itself.)
 
 - [ ] **Step 6: Final sign-off**
 
@@ -2105,5 +2125,5 @@ Ask the user to confirm the site looks and behaves as expected, then the Webflow
 ## Self-Review Notes
 
 - **Spec coverage:** IA/URLs (Task 1-19), stack (Task 1-2), content model (Task 3, 11-17), animation (Task 7-8), contact form (Task 18), hosting/GitHub/Vercel (Task 20-21), domain cutover (Task 21), SEO/analytics (Task 19), QA (Task 22) — all spec sections have a corresponding task.
-- **Known content gaps flagged, not hidden:** exact brand hex colors (Task 4), real testimonial quotes (Task 16), and the real Cotton Bureau URL (Task 17) were not fully captured by the live-site scrape — each task calls this out explicitly with a concrete follow-up action rather than silently shipping guessed content.
+- **Known content gaps flagged, not hidden:** exact brand hex colors (Task 4) and the real Cotton Bureau URL (Task 17) were not fully captured by the live-site scrape — each task calls this out explicitly with a concrete follow-up action rather than silently shipping guessed content. (Real testimonial quotes were transcribed and resolved directly during Task 16, no longer a gap.)
 - **Type consistency:** `CaseStudy`/`CaseStudyImage` types from Task 3 are used identically in Tasks 8, 9, 10, 11-12 with no renamed fields.
