@@ -1,0 +1,37 @@
+/* Homepage hero illustration: always show the whole island, at every screen size.
+   Uses copies of the two layers cropped to the island (hero-island.jpg, hero-dots.png)
+   so it fills the space instead of sitting in a lot of empty margin.
+   Replaces the fixed 1000px box with background-size: cover, which cropped the
+   island on narrow and very wide screens. The image's dark edges match the page
+   background, so "contain" blends in seamlessly. */
+.homepage-parallax {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1266 / 1237;           /* cropped illustration's proportions */
+  max-height: min(1000px, 100vh);
+  position: relative;
+  overflow: visible;
+}
+.homepage-parallax .div-block-38 {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+.homepage-parallax .forground-homepage { background-image: url("../images/shared/hero-island.jpg"); }
+.homepage-parallax .midground-homepage { background-image: url("../images/shared/hero-dots.png"); }
+.homepage-parallax .forground-homepage,
+.homepage-parallax .midground-homepage {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+@media screen and (max-width: 479px) {
+  .homepage-parallax { overflow: hidden; }
+  /* the text column was pulled 200px down over the image, which hid part of it */
+  .hero-columns.homepage .left-column-3 { margin-bottom: 0; }
+}
