@@ -1,0 +1,9 @@
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+[text-split] { opacity: 0; }
+.word { overflow: hidden; transform-origin: bottom; vertical-align: top; }
+.cursor-wrapper { pointer-events: none; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 8rem)); } }
+@keyframes scroll-alternate { from { transform: translateX(0); } to { transform: translate(calc(-100% - 1rem)); } }
+.scroll { animation: scroll 8s linear infinite; }
+.scroll-alternate { animation: scroll-alternate 10s linear infinite; }
+.reverse { animation-direction: reverse; }
