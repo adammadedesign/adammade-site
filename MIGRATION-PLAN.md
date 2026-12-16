@@ -37,7 +37,7 @@ Your site has no forms. The project pages come from Webflow's CMS, but they're p
 ## Phase 3: Put it on GitHub
 1. In GitHub Desktop: File > Add Local Repository > `~/Projects/adammade-site`, then "create a repository". Name it `adammade-site` and publish it under your adammadedesign account.
 2. On github.com, open the repo and go to Settings > Pages. Choose "Deploy from a branch", then `main` / root.
-3. (Done) `CNAME` file containing `www.adammade.com` is already in the folder.
+3. The `CNAME` file was removed on purpose so the site can be previewed at https://adammadedesign.github.io while you keep building. Before switching DNS, add it back: a file named `CNAME` in the repo root containing just `www.adammade.com` (or type the domain under Settings > Pages > Custom domain, which creates it for you).
 4. Note: menu links use root paths like `/about`. They work in Live Server and on www.adammade.com, but not on the `github.io/adammade-site` preview address. To preview before switching DNS, either name the repo `adammadedesign.github.io` or just rely on Live Server.
 
 ## Phase 4: Switch the domain (the only step visitors would notice)
